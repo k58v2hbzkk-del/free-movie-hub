@@ -57,7 +57,7 @@ footer{padding:44px 0 60px;color:var(--mute);font-size:16px}footer p{margin-top:
   <div class="stage" id="stage"><div class="rail" id="rail"></div></div>
   <p class="cnt w" id="cnt"></p></header>
 <main class="w">
-  <section class="gate" id="gate"><h2>Unlock the list</h2><p>Two quick follows.</p>
+  <section class="gate" id="gate"><h2>Unlock the list</h2><p>Two quick follows. Each one takes 15 seconds.</p>
     <div class="st"><b>1. Follow @Tajudeen on X</b><a class="b1 hot" id="f1" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen</a></div>
     <div class="st off" id="s2"><b>2. Follow @Chainchaos_01 on X</b><a class="b1" id="f2" href="https://x.com/intent/follow?screen_name=Chainchaos_01" target="_blank" rel="noopener">Follow @Chainchaos_01</a></div>
     <button class="b1" id="un" type="button" disabled>I followed both, show me the sites</button></section>
@@ -76,10 +76,11 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var V=S.filter(function(s){return s&&s.n&&s.u});$('grid').innerHTML=V.map(function(s){return '<article class="o"><div class="hd"><div class="lg" aria-hidden="true">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="">':esc(s.n.charAt(0)))+'</div><div><h3>'+esc(s.n)+'</h3><span class="tg'+(s.r?'':' x')+'">'+esc(s.tag)+'</span></div></div><p class="t">'+esc(s.t)+'</p><dl><div><dt>Cost</dt><dd>'+esc(s.free)+'</dd></div><div><dt>Where</dt><dd>'+esc(s.w)+'</dd></div><div><dt>How</dt><dd><ol>'+s.h.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></dd></div></dl><a class="b1 hot" href="'+s.u+'" target="_blank" rel="noopener">Open '+esc(s.n)+'</a></article>'}).join('');
 function ct(){try{if(localStorage.getItem('fmct'))return;localStorage.setItem('fmct','1')}catch(e){}['all',new Date(Date.now()+36e5).toISOString().slice(0,10)].forEach(function(d){try{fetch('https://abacus.jasoncameron.dev/hit/tj-wl-8k2m/movies-'+d,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(function(){})}catch(e){}})}
 function show(){$('gate').hidden=true;$('open').hidden=false}
-var a=0,b=0;function arm(){if(a){$('s2').classList.remove('off');if(!b)$('f2').classList.add('hot')}if(b){$('un').disabled=false;$('un').classList.add('hot')}}
-$('f1').addEventListener('click',function(){a=1;this.classList.remove('hot');setTimeout(arm,3000)});
-$('f2').addEventListener('click',function(e){if(!a){e.preventDefault();return}b=1;this.classList.remove('hot');setTimeout(arm,3000)});
-document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
+var a=0,b=0,W=15;function arm(){if(a){$('s2').classList.remove('off');if(!b)$('f2').classList.add('hot')}if(b){$('un').disabled=false;$('un').classList.add('hot')}}
+function wait(el,lab,done){if(el.dataset.w)return;el.dataset.w=1;el.classList.remove('hot');var n=W,t0=Date.now();el.textContent='Follow, then wait '+n+'s';
+ var iv=setInterval(function(){n=W-Math.floor((Date.now()-t0)/1000);if(n>0){el.textContent='Follow, then wait '+n+'s';return}clearInterval(iv);el.textContent='\u2713 '+lab;done();arm()},250)}
+$('f1').addEventListener('click',function(){wait(this,'Followed @Tajudeen',function(){a=1})});
+$('f2').addEventListener('click',function(e){if(!a){e.preventDefault();return}wait(this,'Followed @Chainchaos_01',function(){b=1})});
 $('un').addEventListener('click',function(){if(!a||!b)return;St.s(K,'1');ct();show();scrollTo(0,$('open').getBoundingClientRect().top+scrollY-16)});
 if(St.g(K)==='1')show();
 })();
